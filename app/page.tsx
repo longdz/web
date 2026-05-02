@@ -1,65 +1,168 @@
-import Image from "next/image";
+const projects = [
+  {
+    title: "Hệ thống xử lý dữ liệu đo lường",
+    description:
+      "Nghiên cứu các phương pháp xây dựng đặc tuyến hiệu chuẩn cảm biến và xử lý sai số đo.",
+    tags: ["Python", "Metrology", "Data Analysis"],
+  },
+  {
+    title: "ESP32 Calibration Tool",
+    description:
+      "Mô phỏng hệ thống thu thập dữ liệu cảm biến và xây dựng hàm hiệu chuẩn bằng phương pháp bình phương tối thiểu.",
+    tags: ["ESP32", "Arduino", "Regression"],
+  },
+  {
+    title: "Portfolio Website",
+    description:
+      "Website cá nhân giới thiệu hồ sơ, kỹ năng, dự án và thông tin liên hệ.",
+    tags: ["Next.js", "Vercel", "Tailwind"],
+  },
+];
+
+const skills = [
+  "Python",
+  "C/C++",
+  "Arduino",
+  "ESP32",
+  "MATLAB",
+  "Data Analysis",
+  "Metrology",
+  "Next.js",
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+    <main className="min-h-screen bg-slate-950 text-white">
+      <section className="mx-auto flex max-w-5xl flex-col gap-16 px-6 py-16">
+        {/* Hero */}
+        <div className="grid gap-10 md:grid-cols-[1.4fr_0.8fr] md:items-center">
+          <div>
+            <p className="mb-4 text-sm uppercase tracking-[0.3em] text-cyan-400">
+              Personal Website
+            </p>
+
+            <h1 className="text-4xl font-bold leading-tight md:text-6xl">
+              Xin chào, tôi là{" "}
+              <span className="text-cyan-400">Long</span>
+            </h1>
+
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
+              I am a PhD student at Tomsk Polytechnic University, Russian Federation focusing on metrology, sensor calibration,
+              measurement data processing, embedded systems, and scientific computing.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-4">
+              <a
+                href="#projects"
+                className="rounded-full bg-cyan-400 px-6 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300"
+              >
+                Xem dự án
+              </a>
+
+              <a
+                href="#contact"
+                className="rounded-full border border-slate-600 px-6 py-3 font-semibold text-white transition hover:border-cyan-400 hover:text-cyan-400"
+              >
+                Liên hệ
+              </a>
+            </div>
+          </div>
+
+          <div className="rounded-3xl border border-slate-800 bg-slate-900 p-6 shadow-2xl">
+            <img
+              src="/avatar.jpg"
+              alt="Avatar"
+              className="aspect-square rounded-2xl object-cover"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <h2 className="mt-6 text-2xl font-bold">Long</h2>
+            <p className="mt-2 text-slate-400">
+              PhD Student · Measurement Data Processing
+            </p>
+          </div>
         </div>
-      </main>
-    </div>
+
+        {/* About */}
+        <section id="about">
+          <h2 className="text-3xl font-bold">Giới thiệu</h2>
+          <p className="mt-4 max-w-3xl leading-8 text-slate-300">
+            Website này được tạo để giới thiệu hồ sơ cá nhân, định hướng nghiên
+            cứu, kỹ năng lập trình, các dự án đã thực hiện và thông tin liên hệ.
+            Đây có thể dùng như một CV online hoặc portfolio học thuật.
+          </p>
+        </section>
+
+        {/* Skills */}
+        <section>
+          <h2 className="text-3xl font-bold">Kỹ năng</h2>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            {skills.map((skill) => (
+              <span
+                key={skill}
+                className="rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-200"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+        </section>
+
+        {/* Projects */}
+        <section id="projects">
+          <h2 className="text-3xl font-bold">Dự án nổi bật</h2>
+
+          <div className="mt-6 grid gap-6 md:grid-cols-3">
+            {projects.map((project) => (
+              <article
+                key={project.title}
+                className="rounded-3xl border border-slate-800 bg-slate-900 p-6 transition hover:border-cyan-400"
+              >
+                <h3 className="text-xl font-bold">{project.title}</h3>
+                <p className="mt-3 leading-7 text-slate-400">
+                  {project.description}
+                </p>
+
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full bg-slate-800 px-3 py-1 text-xs text-cyan-300"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section
+          id="contact"
+          className="rounded-3xl border border-slate-800 bg-slate-900 p-8"
+        >
+          <h2 className="text-3xl font-bold">Liên hệ</h2>
+
+          <p className="mt-4 leading-8 text-slate-300">
+            Bạn có thể liên hệ với tôi qua email hoặc các nền tảng học thuật.
+          </p>
+
+          <div className="mt-6 space-y-3 text-slate-300">
+            <p>
+              Email:{" "}
+              <a
+                href="mailto:ck00016@tpu.ru"
+                className="text-cyan-400 hover:underline"
+              >
+                ck00016@tpu.ru
+              </a>
+            </p>
+            <p>GitHub: github.com/longdz</p>
+            <p>LinkedIn: linkedin.com/in/your-profile</p>
+          </div>
+        </section>
+      </section>
+    </main>
   );
 }
